@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore hospital services, meet our doctors, and request an appointment.">
+  <title>CarePoint Hospital | Appointments</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#home">CarePoint Hospital</a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#doctors">Our doctors</a></li>
+        <li><a href="#appointment">Appointments</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <h1 id="hero-title">Care that puts you first</h1>
+    <p>Find the right care for you and your family. Our team is here to help you take the next step toward better health.</p>
+    <a class="button" href="#appointment">Request an appointment</a>
+  </section>
+
+  <main id="main-content">
+    <section id="services" aria-labelledby="services-title">
+      <h2 id="services-title">Hospital services</h2>
+      <p>Our care teams offer a range of services in one welcoming place.</p>
+
+      <div class="cards">
+        <article class="card">
+          <h3>Primary care</h3>
+          <p>Routine checkups, preventive care, and support for common health concerns.</p>
+        </article>
+        <article class="card">
+          <h3>Heart care</h3>
+          <p>Evaluation and treatment planning for heart and circulation concerns.</p>
+        </article>
+        <article class="card">
+          <h3>Children’s health</h3>
+          <p>Family-friendly care for children, from wellness visits to everyday illnesses.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="doctors" aria-labelledby="doctors-title">
+      <h2 id="doctors-title">Meet our doctors</h2>
+
+      <div class="cards">
+        <article class="card">
+          <h3>Dr. Asha Patel</h3>
+          <p><strong>Primary care</strong></p>
+          <p>Supports patients with preventive care and general health needs.</p>
+        </article>
+        <article class="card">
+          <h3>Dr. Daniel Kim</h3>
+          <p><strong>Cardiology</strong></p>
+          <p>Helps patients understand and manage heart health.</p>
+        </article>
+        <article class="card">
+          <h3>Dr. Maya Rivera</h3>
+          <p><strong>Pediatrics</strong></p>
+          <p>Provides care for infants, children, and teens.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="appointment" aria-labelledby="appointment-title">
+      <h2 id="appointment-title">Request an appointment</h2>
+      <p>Complete this form and our scheduling team will contact you. Fields marked * are required.</p>
+      <p class="hint">Please don’t include private medical details in this request.</p>
+
+      <form id="appointment-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="full-name">Full name *</label>
+            <input id="full-name" name="full-name" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address *</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone number *</label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              inputmode="tel"
+              pattern="[0-9+() .-]{7,20}"
+              aria-describedby="phone-hint"
+              required
+            >
+            <span class="hint" id="phone-hint">Enter 7–20 characters: digits, spaces, parentheses, +, . or -.</span>
+          </div>
+
+          <div class="field">
+            <label for="visit-date">Preferred date *</label>
+            <input id="visit-date" name="visit-date" type="date" required>
+          </div>
+
+          <div class="field">
+            <label for="service">Service *</label>
+            <select id="service" name="service" required>
+              <option value="">Choose a service</option>
+              <option value="primary-care">Primary care</option>
+              <option value="heart-care">Heart care</option>
+              <option value="childrens-health">Children’s health</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="doctor">Preferred doctor</label>
+            <select id="doctor" name="doctor">
+              <option value="">No preference</option>
+              <option value="asha-patel">Dr. Asha Patel</option>
+              <option value="daniel-kim">Dr. Daniel Kim</option>
+              <option value="maya-rivera">Dr. Maya Rivera</option>
+            </select>
+          </div>
+
+          <div class="field full-width">
+            <label for="message">Anything else for the scheduling team?</label>
+            <textarea
+              id="message"
+              name="message"
+              maxlength="300"
+              aria-describedby="message-hint"
+            ></textarea>
+            <span class="hint" id="message-hint">Up to 300 characters. Please leave out private medical details.</span>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>How may we contact you?</legend>
+          <label class="choice">
+            <input type="radio" name="contact-method" value="email" checked>
+            Email
+          </label>
+          <label class="choice">
+            <input type="radio" name="contact-method" value="phone">
+            Phone
+          </label>
+        </fieldset>
+
+        <label class="choice">
+          <input type="checkbox" name="privacy-acknowledged" required>
+          I understand this form is for appointment requests and is not for emergencies. *
+        </label>
+
+        <button class="button" type="submit">Send appointment request</button>
+        <p id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact us</h2>
+      <address>
+        CarePoint Hospital<br>
+        100 Wellness Avenue<br>
+        Springfield<br>
+        <a href="tel:+15550102020">(555) 010-2020</a>
+      </address>
+      <p>If you think you may be experiencing an emergency, contact your local emergency services.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 CarePoint Hospital. Sample website.</p>
+  </footer>
+</body>
+</html>
